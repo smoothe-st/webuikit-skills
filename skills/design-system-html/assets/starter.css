@@ -1,0 +1,189 @@
+/* ============================================================
+   app.css — Tailwind v4 design-system starter
+   Customize the semantic tokens below; components consume ONLY
+   semantic utilities (bg-background, text-foreground, bg-primary,
+   text-muted-foreground, border-border, ring-ring, …).
+   Every *-foreground must hit ≥4.5:1 on its base (audit BOTH modes).
+   ============================================================ */
+@import "tailwindcss";
+
+/* Class-based dark mode with system-preference fallback via .dark.
+   Toggle by adding/removing `dark` on <html> (see design-tokens.md §5). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Layer 2: semantic tokens (light) ---------- */
+:root {
+  color-scheme: light;
+
+  --background: var(--color-white);
+  --foreground: var(--color-gray-950);
+
+  --card: var(--color-white);
+  --card-foreground: var(--color-gray-950);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-gray-950);
+
+  --primary: var(--color-blue-600);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-gray-100);
+  --secondary-foreground: var(--color-gray-900);
+
+  --muted: var(--color-gray-100);
+  --muted-foreground: var(--color-gray-600); /* 4.5:1+ on white AND on muted */
+  --accent: var(--color-gray-100);
+  --accent-foreground: var(--color-gray-900);
+
+  --destructive: var(--color-red-600);
+  --destructive-foreground: var(--color-white);
+  --success: var(--color-green-700);
+  --success-foreground: var(--color-white);
+  --warning: var(--color-amber-400);
+  --warning-foreground: var(--color-amber-950); /* flipped contrast: dark-on-bright */
+  --info: var(--color-sky-700);
+  --info-foreground: var(--color-white);
+
+  --border: var(--color-gray-200);
+  --input: var(--color-gray-500);  /* 4.8:1 — passes 3:1 non-text boundary contrast; lighten only if inputs gain another persistent identifier (e.g. bg-gray-50 fill) */
+  --ring: var(--color-blue-600);
+}
+
+/* ---------- Layer 2: semantic tokens (dark) ---------- */
+.dark {
+  color-scheme: dark;
+
+  --background: var(--color-gray-950);
+  --foreground: var(--color-gray-50);
+
+  --card: var(--color-gray-900);            /* elevation = lighter surface in dark */
+  --card-foreground: var(--color-gray-50);
+  --popover: var(--color-gray-900);
+  --popover-foreground: var(--color-gray-50);
+
+  --primary: var(--color-blue-400);
+  --primary-foreground: var(--color-blue-950); /* flipped contrast: 5.6:1 (white on blue-500 is only 3.7:1) */
+  --secondary: var(--color-gray-800);
+  --secondary-foreground: var(--color-gray-100);
+
+  --muted: var(--color-gray-800);
+  --muted-foreground: var(--color-gray-400);
+  --accent: var(--color-gray-800);
+  --accent-foreground: var(--color-gray-100);
+
+  --destructive: var(--color-red-400);
+  --destructive-foreground: var(--color-red-950); /* 5.6:1 — white on red-500 fails at 3.8:1 */
+  --success: var(--color-green-500);
+  --success-foreground: var(--color-green-950);
+  --warning: var(--color-amber-400);
+  --warning-foreground: var(--color-amber-950);
+  --info: var(--color-sky-400);
+  --info-foreground: var(--color-sky-950);
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: var(--color-blue-400);
+}
+
+/* ---------- Expose semantic tokens as utilities ---------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* ---------- Layer 1 additions: personality + custom ramps ---------- */
+@theme {
+  /* Radius personality knob: 0 = formal · 0.375–0.5rem = neutral · 0.75rem+ = playful */
+  --radius: 0.5rem;
+
+  /* Optional display face for headlines:
+  --font-display: "Fraunces", ui-serif, serif; */
+
+  /* Custom brand ramp goes here if Tailwind's hues don't fit:
+  --color-brand-50: oklch(0.98 0.013 250);
+  …
+  --color-brand-950: oklch(0.28 0.07 255); */
+}
+
+/* ---------- Base layer: sane, accessible element defaults ---------- */
+@layer base {
+  /* v4 defaults borders to currentColor; restore a sensible default */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+
+  html {
+    /* Smooth in-page scrolling only for users who haven't limited motion */
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Consistent, WCAG-visible keyboard focus everywhere (2.4.7):
+     outline (not ring) → respects radius, survives forced-colors mode. */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  /* Interactive things should look interactive */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Media defaults */
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- Utilities ---------- */
+/* 2.5.8 Target Size helper: guarantees a 24px minimum hit area on small
+   visual controls (icon buttons, close ×) without changing visual size. */
+@utility tap-target {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    min-width: 24px;
+    min-height: 24px;
+    width: 100%;
+    height: 100%;
+  }
+}

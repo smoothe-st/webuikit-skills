@@ -1,0 +1,19 @@
+{
+  "name": "web-ui-kit",
+  "version": "1.0.0",
+  "description": "Eight skills for building web UIs with Tailwind CSS v4.3 in plain HTML and React — design systems & tokens, component/page building, and WCAG 2.2 AA accessibility — based on Refactoring UI principles.",
+  "author": {
+    "name": "Street"
+  },
+  "keywords": [
+    "tailwind",
+    "tailwindcss",
+    "design-system",
+    "ui",
+    "accessibility",
+    "wcag",
+    "refactoring-ui",
+    "react",
+    "html"
+  ]
+}
